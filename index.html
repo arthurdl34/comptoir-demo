@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Comptoir du Désert — Montpellier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Mulish:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#faf6f0;
+  --creme2:#f2ebe0;
+  --rose:#e8d5cc;
+  --terra:#c4734a;
+  --terra2:#d98d68;
+  --pierre:#8a7d72;
+  --encre:#2c1f18;
+  --doux:#f7f1ea;
+  --bordure:rgba(196,115,74,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Mulish',sans-serif;
+  background:var(--creme);
+  color:var(--encre);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+#c{width:10px;height:10px;border-radius:50%;
+   background:var(--terra);position:fixed;pointer-events:none;
+   z-index:9999;transform:translate(-50%,-50%);
+   transition:width .2s,height .2s;mix-blend-mode:multiply}
+#c.xl{width:38px;height:38px;background:rgba(196,115,74,.2)}
+
+/* ── INTRO ── */
+#intro{
+  position:fixed;inset:0;z-index:8000;
+  background:var(--encre);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.2rem;
+  transition:opacity .8s,visibility .8s;
+}
+#intro.out{opacity:0;visibility:hidden}
+.il{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:clamp(1.2rem,4vw,2.5rem);
+  font-weight:300;letter-spacing:.08em;color:var(--creme);
+  opacity:0;animation:up .6s ease forwards;
+}
+.il:nth-child(2){animation-delay:.2s;color:var(--terra2);font-style:normal;font-size:clamp(.6rem,1.5vw,1rem);letter-spacing:.35em;text-transform:uppercase}
+@keyframes up{to{opacity:1;transform:none}from{transform:translateY(16px)}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.8rem 5vw;
+  transition:all .3s;
+}
+nav.fond{
+  background:rgba(250,246,240,.94);
+  backdrop-filter:blur(14px);
+  padding:1rem 5vw;
+  border-bottom:1px solid var(--bordure);
+  box-shadow:0 1px 20px rgba(44,31,24,.04);
+}
+.logo{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:1.3rem;font-weight:300;
+  letter-spacing:.04em;color:var(--creme);
+  text-decoration:none;transition:color .3s;
+}
+nav.fond .logo{color:var(--encre)}
+.nav-r{display:flex;align-items:center;gap:2.2rem}
+.nav-r a{
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:400;color:rgba(250,246,240,.5);
+  text-decoration:none;transition:color .2s;
+}
+nav.fond .nav-r a{color:var(--pierre)}
+.nav-r a:hover{color:var(--terra)!important}
+.nav-cta{
+  background:var(--terra)!important;color:var(--creme)!important;
+  padding:.45rem 1.2rem!important;transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--terra2)!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:52% 48%;
+  position:relative;overflow:hidden;
+}
+
+/* Gauche — fond sombre avec texture pierre */
+.hl{
+  background:var(--encre);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  justify-content:center;padding:9rem 5vw 6rem 7vw;
+}
+/* Texture pierre SVG */
+.pierre-svg{position:absolute;inset:0;opacity:.08;pointer-events:none}
+
+.h-eyebrow{
+  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--terra2);margin-bottom:2rem;
+  display:flex;align-items:center;gap:.8rem;
+  position:relative;z-index:2;
+}
+.h-eyebrow::before{content:'';width:28px;height:1px;background:var(--terra2)}
+h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(3rem,5vw,5.5rem);
+  font-weight:300;line-height:1.05;
+  color:var(--creme);
+  position:relative;z-index:2;margin-bottom:2rem;
+  letter-spacing:-.01em;
+}
+h1 em{font-style:italic;color:var(--terra2);display:block}
+.h-sub{
+  font-size:.92rem;font-weight:200;
+  color:rgba(250,246,240,.4);line-height:2;
+  max-width:360px;margin-bottom:3rem;
+  position:relative;z-index:2;
+}
+.h-btns{display:flex;gap:1rem;flex-wrap:wrap;position:relative;z-index:2}
+.btn-p{
+  background:var(--terra);color:var(--creme);
+  padding:.82rem 2rem;font-size:.68rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;display:inline-block;
+}
+.btn-p:hover{background:var(--terra2)}
+.btn-v{
+  border:1px solid rgba(250,246,240,.2);
+  color:rgba(250,246,240,.45);
+  padding:.82rem 2rem;font-size:.68rem;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;display:inline-block;
+}
+.btn-v:hover{border-color:var(--terra2);color:var(--terra2)}
+
+/* Arc décoratif */
+.arc{
+  position:absolute;bottom:-1px;right:-1px;
+  width:120px;height:120px;
+  border:none;
+  background:var(--creme);
+  border-radius:120px 0 0 0;
+  z-index:3;
+}
+
+/* Droite — chaleureux crème avec arche */
+.hr{
+  background:var(--creme2);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+/* Grande arche SVG inspirée voûtes ogives */
+.arche-svg{
+  position:absolute;top:0;left:50%;
+  transform:translateX(-50%);
+  width:70%;opacity:.07;
+}
+.hr-content{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;padding:3rem;
+}
+/* Grille de petites vignettes */
+.hr-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3px;margin-bottom:3px;
+}
+.hrc{
+  aspect-ratio:1;
+  position:relative;overflow:hidden;
+}
+.hrc-fill{position:absolute;inset:0}
+.hf1{background:var(--rose);background-image:radial-gradient(at 30% 70%,rgba(196,115,74,.3),transparent 55%)}
+.hf2{background:#e8ddd5;background-image:radial-gradient(at 70% 30%,rgba(196,115,74,.2),transparent 50%)}
+.hf3{background:#ddd0c8;background-image:radial-gradient(at 50% 50%,rgba(196,115,74,.25),transparent 55%)}
+.hf4{background:var(--creme2);background-image:radial-gradient(at 20% 80%,rgba(196,115,74,.2),transparent 45%),repeating-linear-gradient(45deg,rgba(196,115,74,.04) 0,rgba(196,115,74,.04) 1px,transparent 0,transparent 12px)}
+.hr-bas{
+  background:var(--encre);padding:2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.hrb{text-align:center}
+.hrb-n{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:2rem;color:var(--terra2);line-height:1;
+}
+.hrb-l{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,246,240,.3);margin-top:.2rem}
+.hrb-sep{width:1px;height:40px;background:rgba(250,246,240,.08)}
+
+/* ── DÉFILANT ── */
+.fil{background:var(--terra);overflow:hidden;padding:.6rem 0}
+.fil-in{display:flex;gap:3rem;white-space:nowrap;animation:d 20s linear infinite}
+@keyframes d{to{transform:translateX(-50%)}}
+.fil-in span{
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:500;color:var(--creme);
+  display:flex;align-items:center;gap:1rem;
+}
+.fil-in span::before{content:'✦';opacity:.5;font-size:.5rem}
+
+/* ── HISTOIRE ── */
+.histoire{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:0;
+}
+.hist-v{
+  aspect-ratio:4/5;
+  background:var(--encre);
+  position:relative;overflow:hidden;
+}
+.hist-v-fill{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 40% 55%,rgba(196,115,74,.25) 0%,transparent 55%);
+}
+/* Arche ogive SVG en fond */
+.hist-v-arc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.06}
+.hist-v-texte{
+  position:absolute;bottom:3rem;left:3rem;right:3rem;z-index:2;
+}
+.hist-v-texte h3{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:2.8rem;font-weight:300;color:var(--creme);line-height:1.1;
+}
+.hist-v-texte h3 em{color:var(--terra2)}
+.hist-v-texte small{
+  font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(196,115,74,.6);display:block;margin-top:.5rem;
+}
+/* Coins pierre */
+.pc{position:absolute;width:35px;height:35px}
+.pc-tl{top:2rem;left:2rem;border-top:1px solid rgba(196,115,74,.3);border-left:1px solid rgba(196,115,74,.3)}
+.pc-br{bottom:2rem;right:2rem;border-bottom:1px solid rgba(196,115,74,.3);border-right:1px solid rgba(196,115,74,.3)}
+
+.hist-t{padding:5rem 6vw;background:var(--doux)}
+.st{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem}
+.st::before{content:'';width:20px;height:1px;background:var(--terra)}
+h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3.2vw,3rem);font-weight:300;line-height:1.15;letter-spacing:.01em}
+h2 em{font-style:italic;color:var(--terra)}
+.hist-t p{font-size:.9rem;font-weight:300;color:var(--pierre);line-height:2.1;margin-top:1.8rem}
+.hist-t p+p{margin-top:1rem}
+.hist-sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem;color:var(--terra);margin-top:1.5rem}
+.lien{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-top:1.8rem;font-size:.68rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--encre);
+  text-decoration:none;font-weight:500;
+  border-bottom:1px solid rgba(44,31,24,.2);padding-bottom:.2rem;
+  transition:all .2s;
+}
+.lien:hover{color:var(--terra);border-color:var(--terra)}
+
+/* ── COLLECTION ── */
+.coll{padding:8rem 5vw;background:var(--creme)}
+.coll-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem}
+.coll-head p{font-size:.85rem;font-weight:200;color:var(--pierre);max-width:260px;line-height:1.8;text-align:right}
+.cg{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:4px}
+.card{position:relative;overflow:hidden;cursor:pointer}
+.card:nth-child(1){grid-row:span 2}
+.card-in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.card:hover .card-in{transform:scale(1.04)}
+
+/* Fonds des cartes — palette douce et féminine */
+.cf1{background:#3d2b22;background-image:radial-gradient(at 35% 65%,rgba(196,115,74,.5) 0%,transparent 50%),radial-gradient(at 75% 20%,rgba(232,213,204,.1) 0%,transparent 40%)}
+.cf2{background:#2e2218;background-image:radial-gradient(at 60% 40%,rgba(232,213,204,.25) 0%,transparent 50%),radial-gradient(at 20% 75%,rgba(196,115,74,.25) 0%,transparent 45%)}
+.cf3{background:#251a14;background-image:radial-gradient(at 40% 60%,rgba(196,115,74,.4) 0%,transparent 50%),repeating-linear-gradient(-45deg,rgba(196,115,74,.03) 0,rgba(196,115,74,.03) 1px,transparent 0,transparent 14px)}
+.cf4{background:#1e160f;background-image:radial-gradient(at 65% 30%,rgba(232,213,204,.2) 0%,transparent 50%),radial-gradient(at 15% 70%,rgba(196,115,74,.3) 0%,transparent 45%)}
+.cf5{background:#2a1d14;background-image:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(196,115,74,.35) 0%,transparent 55%)}
+
+.card-ov{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:2rem 1.8rem;
+  background:linear-gradient(to top,rgba(44,31,24,.85) 0%,transparent 48%);
+}
+.card-cat{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra2);margin-bottom:.4rem}
+.card-titre{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:300;font-style:italic;color:var(--creme);line-height:1.1}
+.card-arr{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(250,246,240,.35);margin-top:.5rem;
+  opacity:0;transform:translateY(5px);transition:all .3s;
+}
+.card:hover .card-arr{opacity:1;transform:none}
+
+/* ── BLOC CITATION ── */
+.citation{
+  background:var(--rose);
+  padding:6rem 5vw;text-align:center;
+}
+.citation blockquote{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:clamp(1.4rem,2.8vw,2.5rem);font-weight:300;
+  color:var(--encre);line-height:1.5;max-width:700px;margin:0 auto;
+}
+.citation cite{
+  display:block;margin-top:1.5rem;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--terra);font-style:normal;
+}
+
+/* ── CONTACT ── */
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.cg-l{
+  background:var(--encre);padding:6rem 5vw;
+  position:relative;overflow:hidden;
+}
+.cg-l-fill{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 20% 80%,rgba(196,115,74,.12) 0%,transparent 55%);
+}
+.cg-l .st{color:var(--terra2)}
+.cg-l h2{color:var(--creme)}
+.cg-l h2 em{color:var(--terra2)}
+.ci-bloc{margin-top:2.5rem;border-top:1px solid rgba(250,246,240,.07)}
+.ci-ligne{
+  display:flex;gap:1.5rem;padding:.9rem 0;
+  border-bottom:1px solid rgba(250,246,240,.06);
+  font-size:.85rem;align-items:baseline;
+}
+.ci-l{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terra2);min-width:70px}
+.ci-v{color:rgba(250,246,240,.45);font-weight:200;line-height:1.8}
+.ci-v a{color:var(--terra2);text-decoration:none}
+.ci-v a:hover{text-decoration:underline}
+.hors{margin-top:2rem;border-top:1px solid rgba(250,246,240,.07)}
+.hor{display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid rgba(250,246,240,.05);font-size:.82rem}
+.hj{color:rgba(250,246,240,.3);font-weight:200}
+.hh{color:rgba(250,246,240,.65);font-weight:400}
+.hh.f{color:rgba(196,115,74,.3)}
+
+.cg-r{padding:6rem 5vw;background:var(--creme2)}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.4rem}
+.fg label{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(44,31,24,.4)}
+.fg input,.fg textarea{
+  background:transparent;border:none;
+  border-bottom:1px solid rgba(44,31,24,.15);
+  padding:.6rem 0;font-size:.9rem;font-weight:300;
+  color:var(--encre);outline:none;
+  font-family:'Mulish',sans-serif;
+  transition:border-color .2s;width:100%;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--terra)}
+.fg textarea{resize:none;height:88px}
+.fg-2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.sbtn{
+  margin-top:1rem;background:var(--terra);color:var(--creme);
+  border:none;padding:.9rem 2.5rem;cursor:pointer;
+  font-family:'Mulish',sans-serif;
+  font-size:.65rem;letter-spacing:.17em;text-transform:uppercase;
+  font-weight:500;transition:background .2s;
+}
+.sbtn:hover{background:var(--terra2)}
+
+/* ── FOOTER ── */
+footer{background:var(--encre);padding:5rem 5vw 2rem}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:4rem;padding-bottom:4rem;border-bottom:1px solid rgba(250,246,240,.06)}
+.ft-l{font-family:'Fraunces',serif;font-style:italic;font-size:1.6rem;font-weight:300;color:var(--creme);margin-bottom:.7rem}
+.ft-tag{font-size:.8rem;font-weight:200;color:rgba(250,246,240,.3);line-height:1.9}
+.ft-col h4{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(196,115,74,.5);margin-bottom:1.3rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.55rem}
+.ft-col a{text-decoration:none;font-size:.8rem;font-weight:200;color:rgba(250,246,240,.25);transition:color .2s}
+.ft-col a:hover{color:var(--terra)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;font-size:.68rem;color:rgba(250,246,240,.15);flex-wrap:wrap;gap:1rem}
+.ft-soc{display:flex;gap:1.5rem}
+.ft-soc a{color:rgba(250,246,240,.15);text-decoration:none;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.ft-soc a:hover{color:var(--terra)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hr{display:none}
+  .hl{padding:7rem 5vw 5rem}
+  .histoire{grid-template-columns:1fr}
+  .hist-v{min-height:340px}
+  .cg{grid-template-columns:1fr 1fr}
+  .card:nth-child(1){grid-row:auto}
+  .contact-wrap{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr;gap:3rem}
+  nav .nav-r a:not(.nav-cta){display:none}
+  .fg-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="c"></div>
+
+<div id="intro">
+  <div class="il">Le Comptoir du Désert</div>
+  <div class="il">Mode Féminine · Montpellier</div>
+</div>
+
+<nav id="nav">
+  <a href="#" class="logo">Le Comptoir du Désert</a>
+  <div class="nav-r">
+    <a href="#histoire">La boutique</a>
+    <a href="#coll">Collections</a>
+    <a href="#contact">Horaires</a>
+    <a href="#contact" class="nav-cta">Nous trouver</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hl">
+    <!-- Pierre SVG texture -->
+    <svg class="pierre-svg" viewBox="0 0 500 700" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+      </defs>
+      <rect width="500" height="700" filter="url(#noise)" opacity=".4"/>
+      <!-- Lignes pierre -->
+      <g stroke="rgba(250,246,240,.06)" stroke-width=".8" fill="none">
+        <path d="M0 120 Q250 100 500 130"/>
+        <path d="M0 240 Q200 220 500 250"/>
+        <path d="M0 380 Q280 360 500 390"/>
+        <path d="M0 520 Q220 500 500 525"/>
+        <path d="M150 0 Q160 350 140 700"/>
+        <path d="M350 0 Q340 350 360 700"/>
+      </g>
+    </svg>
+    <div class="h-eyebrow">Montpellier · L'Écusson · Depuis 1993</div>
+    <h1>Mode<br>féminine,<br><em>sans se ruiner.</em></h1>
+    <p class="h-sub">Sélection pointue rapportée de Paris chaque semaine, dans une boutique aux magnifiques voûtes en ogives au cœur de Montpellier.</p>
+    <div class="h-btns">
+      <a href="#coll" class="btn-p">Voir la collection</a>
+      <a href="#contact" class="btn-v">Nous trouver</a>
+    </div>
+    <div class="arc"></div>
+  </div>
+  <div class="hr">
+    <!-- Arche ogive SVG -->
+    <svg class="arche-svg" viewBox="0 0 300 500">
+      <path d="M60 500 L60 200 Q60 40 150 20 Q240 40 240 200 L240 500" fill="none" stroke="#c4734a" stroke-width="1.5"/>
+      <path d="M80 500 L80 205 Q80 60 150 42 Q220 60 220 205 L220 500" fill="none" stroke="#c4734a" stroke-width=".8"/>
+      <path d="M40 500 L40 195 Q40 20 150 0 Q260 20 260 195 L260 500" fill="none" stroke="#c4734a" stroke-width=".5"/>
+    </svg>
+    <div class="hr-grid">
+      <div class="hrc"><div class="hrc-fill hf1"></div></div>
+      <div class="hrc"><div class="hrc-fill hf2"></div></div>
+      <div class="hrc"><div class="hrc-fill hf3"></div></div>
+      <div class="hrc"><div class="hrc-fill hf4"></div></div>
+    </div>
+    <div class="hr-bas">
+      <div class="hrb"><div class="hrb-n">30+</div><div class="hrb-l">ans d'existence</div></div>
+      <div class="hrb-sep"></div>
+      <div class="hrb"><div class="hrb-n">∞</div><div class="hrb-l">nouveautés / semaine</div></div>
+      <div class="hrb-sep"></div>
+      <div class="hrb"><div class="hrb-n">Paris</div><div class="hrb-l">sélection directe</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DÉFILANT -->
+<div class="fil">
+  <div class="fil-in">
+    <span>Mode Féminine Pointue</span><span>Sélection Paris</span>
+    <span>Nouvelles Pièces Chaque Semaine</span><span>Voûtes Historiques</span>
+    <span>Rue de l'Ancien Courrier</span><span>Montpellier Écusson</span>
+    <span>Mode Féminine Pointue</span><span>Sélection Paris</span>
+    <span>Nouvelles Pièces Chaque Semaine</span><span>Voûtes Historiques</span>
+    <span>Rue de l'Ancien Courrier</span><span>Montpellier Écusson</span>
+  </div>
+</div>
+
+<!-- HISTOIRE -->
+<section class="histoire rv" id="histoire">
+  <div class="hist-v rv">
+    <div class="hist-v-fill"></div>
+    <div class="hist-v-arc">
+      <svg viewBox="0 0 300 500" width="100%" height="100%">
+        <path d="M60 500 L60 200 Q60 40 150 20 Q240 40 240 200 L240 500" fill="none" stroke="#c4734a" stroke-width="1"/>
+        <path d="M100 500 L100 210 Q100 80 150 62 Q200 80 200 210 L200 500" fill="none" stroke="#c4734a" stroke-width=".6"/>
+      </svg>
+    </div>
+    <div class="pc pc-tl"></div>
+    <div class="pc pc-br"></div>
+    <div class="hist-v-texte">
+      <h3>Dans les<br>voûtes de<br><em>l'Écusson</em></h3>
+      <small>22 rue de l'Ancien Courrier · Montpellier</small>
+    </div>
+  </div>
+  <div class="hist-t rv">
+    <div class="st">Notre histoire</div>
+    <h2>Une boutique de<br><em>famille</em>, une passion<br>de la mode.</h2>
+    <p>Dans un cadre unique — une salle aux magnifiques voûtes en ogives au cœur de l'Écusson — Peggy a créé un espace où la mode est accessible à toutes. Depuis 1993, elle sillonne les showrooms parisiens chaque semaine pour vous rapporter les pièces les plus jolies de la saison.</p>
+    <p>Des grandes marques côtoient des labels plus confidentiels, tous choisis pour leur style et leur rapport qualité-prix. L'assurance de ressortir avec un look réussi, sans se ruiner.</p>
+    <div class="hist-sig">— Peggy</div>
+    <a href="#contact" class="lien">Venir nous voir →</a>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="coll rv" id="coll">
+  <div class="coll-head rv">
+    <div>
+      <div class="st">Ce que vous trouverez</div>
+      <h2>La <em>collection</em></h2>
+    </div>
+    <p>Renouvelée chaque semaine. Des pièces pour chaque occasion, à des prix qui font plaisir.</p>
+  </div>
+  <div class="cg rv">
+    <div class="card" style="min-height:460px">
+      <div class="card-in cf1"></div>
+      <div class="card-ov">
+        <div class="card-cat">L'essentiel</div>
+        <div class="card-titre">Robes, jupes<br>& pantalons</div>
+        <div class="card-arr">Voir la sélection →</div>
+      </div>
+    </div>
+    <div class="card" style="aspect-ratio:4/3">
+      <div class="card-in cf2"></div>
+      <div class="card-ov">
+        <div class="card-cat">Haut du corps</div>
+        <div class="card-titre">Vestes &<br>Tops</div>
+        <div class="card-arr">Voir →</div>
+      </div>
+    </div>
+    <div class="card" style="aspect-ratio:4/3">
+      <div class="card-in cf3"></div>
+      <div class="card-ov">
+        <div class="card-cat">Accessoires</div>
+        <div class="card-titre">Sacs &<br>Bijoux</div>
+        <div class="card-arr">Voir →</div>
+      </div>
+    </div>
+    <div class="card" style="aspect-ratio:4/3">
+      <div class="card-in cf4"></div>
+      <div class="card-ov">
+        <div class="card-cat">Chaussures</div>
+        <div class="card-titre">Bottines &<br>Sandales</div>
+        <div class="card-arr">Voir →</div>
+      </div>
+    </div>
+    <div class="card" style="aspect-ratio:4/3">
+      <div class="card-in cf5"></div>
+      <div class="card-ov">
+        <div class="card-cat">Cérémonie</div>
+        <div class="card-titre">Tenues de<br>fête</div>
+        <div class="card-arr">Voir →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITATION -->
+<div class="citation rv">
+  <blockquote>
+    "Des vendeurs disponibles et d'une aide précieuse. Très bel endroit, bonne ambiance."
+  </blockquote>
+  <cite>— Avis client</cite>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-wrap rv" id="contact">
+  <div class="cg-l rv">
+    <div class="cg-l-fill"></div>
+    <div class="st" style="position:relative;z-index:2">Nous trouver</div>
+    <h2 style="position:relative;z-index:2">La <em>boutique</em></h2>
+    <div class="ci-bloc" style="position:relative;z-index:2">
+      <div class="ci-ligne">
+        <span class="ci-l">Adresse</span>
+        <span class="ci-v">22 rue de l'Ancien Courrier<br>34000 Montpellier<br>Quartier de l'Écusson</span>
+      </div>
+      <div class="ci-ligne">
+        <span class="ci-l">Téléphone</span>
+        <span class="ci-v"><a href="tel:0467602299">04 67 60 22 99</a></span>
+      </div>
+    </div>
+    <div class="hors" style="position:relative;z-index:2">
+      <div class="hor"><span class="hj">Lundi – Samedi</span><span class="hh">10h – 19h</span></div>
+      <div class="hor"><span class="hj">Dimanche</span><span class="hh f">Fermé</span></div>
+    </div>
+  </div>
+  <div class="cg-r rv">
+    <div class="st">Nous écrire</div>
+    <h2>Une <em>question</em> ?</h2>
+    <div style="margin-top:2.5rem">
+      <div class="fg-2">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Sophie"></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Martin"></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="sophie@email.fr"></div>
+      <div class="fg"><label>Message</label><textarea placeholder="Votre message…"></textarea></div>
+      <button class="sbtn" id="sbtn">Envoyer →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="ft-l">Le Comptoir du Désert</div>
+      <p class="ft-tag">Boutique de mode féminine dans les voûtes historiques de l'Écusson. Sélection Paris, nouveautés chaque semaine, depuis 1993.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">Robes & Jupes</a></li>
+        <li><a href="#">Vestes & Tops</a></li>
+        <li><a href="#">Sacs & Bijoux</a></li>
+        <li><a href="#">Chaussures</a></li>
+        <li><a href="#">Cérémonie</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>La boutique</h4>
+      <ul>
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">Nouveautés</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Infos pratiques</h4>
+      <ul>
+        <li><a href="#">22 rue Ancien Courrier</a></li>
+        <li><a href="tel:0467602299">04 67 60 22 99</a></li>
+        <li><a href="#">Lun–Sam : 10h–19h</a></li>
+        <li><a href="#">Parking à disposition</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2026 Le Comptoir du Désert · Montpellier</span>
+    <div class="ft-soc"><a href="#">Facebook</a><a href="#">Instagram</a></div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('intro').classList.add('out'),1800);
+});
+const c=document.getElementById('c');
+document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>c.classList.add('xl'));
+  el.addEventListener('mouseleave',()=>c.classList.remove('xl'));
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('fond',scrollY>60));
+const ob=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ob.observe(el));
+document.getElementById('sbtn').addEventListener('click',e=>{
+  e.preventDefault();const b=e.target;
+  b.textContent='Message envoyé ✓';b.style.background='#3d6642';
+  setTimeout(()=>{b.textContent='Envoyer →';b.style.background=''},3000);
+});
+</script>
+</body>
+</html>
